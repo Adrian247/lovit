@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Invitación de boda — confirma tu asistencia" />
+  <title>María &amp; Carlos — ¡Nos casamos!</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJt/2PkPKiR5xuOfgvc4NqWWaTZwvoPuaSU+zJMN0vpXoQkjhiKRVo12eC+8XWA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBFBFA',
+            charcoal: '#2C2C2C',
+            sage: '#708238',
+            'sage-dark': '#5a6b2d',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, sans-serif; }
+    .font-serif { font-family: "Playfair Display", Georgia, serif; }
+  </style>
+</head>
+<body class="bg-cream text-charcoal antialiased overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONFIGURACIÓN — edita estos valores
+  ═══════════════════════════════════════════════════════════ -->
+  <script>
+    const CONFIG = {
+      coupleNames: 'María & Carlos',
+      subtitle: '¡Nos casamos!',
+      weddingDate: '2026-10-18T17:00:00',
+      weddingDateDisplay: '18 de octubre de 2026',
+      locationSummary: 'Ciudad de México',
+      countdownEnabled: true,
+      heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80',
+      ceremony: {
+        time: '17:00',
+        venue: 'Parroquia San José',
+        mapsUrl: 'https://maps.google.com/?q=Parroquia+San+Jose+CDMX',
+      },
+      reception: {
+        time: '19:30',
+        venue: 'Salón Jardín Esmeralda',
+        mapsUrl: 'https://maps.google.com/?q=Salon+Jardin+Esmeralda+CDMX',
+      },
+      dressCode: 'Formal / traje de noche',
+      childrenPolicy: 'Evento familiar — niños bienvenidos con supervisión de un adulto.',
+      registry: {
+        amazon: 'https://www.amazon.com.mx/wedding/registry/ejemplo',
+        liverpool: 'https://www.liverpool.com.mx/tienda/mesa-de-regalos/ejemplo',
+        clabe: '012180001234567890',
+        bankName: 'BBVA',
+        beneficiary: 'María García & Carlos López',
+      },
+      formspreeUrl: 'https://formspree.io/f/xlgvjjgn',
+      hashtag: '#MariaYCarlos2026',
+    };
+  </script>
+
+  <!-- Navegación (desktop) -->
+  <header class="hidden md:block fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur-sm border-b border-charcoal/10">
+    <nav class="max-w-4xl mx-auto px-6 py-4 flex justify-center gap-8 text-sm tracking-wide uppercase font-medium text-charcoal/80">
+      <a href="#historia" class="hover:text-sage transition-colors">Historia</a>
+      <a href="#agenda" class="hover:text-sage transition-colors">Agenda</a>
+      <a href="#vestimenta" class="hover:text-sage transition-colors">Vestimenta</a>
+      <a href="#regalos" class="hover:text-sage transition-colors">Regalos</a>
+      <a href="#rsvp" class="hover:text-sage transition-colors">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center text-center text-white">
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80');"
+        id="hero-bg"
+        role="img"
+        aria-label="Fondo decorativo de boda"
+      ></div>
+      <div class="absolute inset-0 bg-charcoal/50"></div>
+      <div class="relative z-10 px-6 py-24 max-w-2xl mx-auto">
+        <p class="text-sm md:text-base tracking-[0.3em] uppercase mb-4 opacity-90" id="hero-subtitle">¡Nos casamos!</p>
+        <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-medium leading-tight mb-6" id="hero-names">María & Carlos</h1>
+        <div class="w-16 h-px bg-white/60 mx-auto mb-6"></div>
+        <p class="text-lg md:text-xl font-light mb-2" id="hero-date">18 de octubre de 2026</p>
+        <p class="text-base opacity-90 mb-10" id="hero-location">
+          <i class="fa-solid fa-location-dot mr-2"></i>Ciudad de México
+        </p>
+        <div id="countdown" class="grid grid-cols-4 gap-3 md:gap-6 max-w-md mx-auto text-center">
+          <div class="bg-white/10 backdrop-blur rounded-lg p-3 md:p-4">
+            <span id="cd-days" class="block text-2xl md:text-3xl font-serif font-medium">—</span>
+            <span class="text-xs uppercase tracking-wider opacity-80">Días</span>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-lg p-3 md:p-4">
+            <span id="cd-hours" class="block text-2xl md:text-3xl font-serif font-medium">—</span>
+            <span class="text-xs uppercase tracking-wider opacity-80">Horas</span>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-lg p-3 md:p-4">
+            <span id="cd-mins" class="block text-2xl md:text-3xl font-serif font-medium">—</span>
+            <span class="text-xs uppercase tracking-wider opacity-80">Min</span>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-lg p-3 md:p-4">
+            <span id="cd-secs" class="block text-2xl md:text-3xl font-serif font-medium">—</span>
+            <span class="text-xs uppercase tracking-wider opacity-80">Seg</span>
+          </div>
+        </div>
+        <a href="#rsvp" class="inline-block mt-10 px-8 py-3 bg-sage hover:bg-sage-dark text-white rounded-full text-sm tracking-widest uppercase transition-colors">
+          Confirmar asistencia
+        </a>
+      </div>
+    </section>
+
+    <!-- La historia -->
+    <section id="historia" class="py-16 md:py-24 px-6 max-w-2xl mx-auto text-center">
+      <p class="text-sage text-sm tracking-[0.25em] uppercase mb-3">Nuestra historia</p>
+      <h2 class="font-serif text-3xl md:text-4xl text-charcoal mb-8">Con amor, les invitamos</h2>
+      <p class="text-charcoal/80 leading-relaxed text-base md:text-lg">
+        Después de años de risas, aventuras y sueños compartidos, llegó el momento de decir «sí» ante quienes más queremos.
+        Será un honor contar con su presencia en este día tan especial. Gracias por ser parte de nuestra historia.
+      </p>
+      <div class="mt-10">
+        <img
+          src="https://images.unsplash.com/photo-1465495976277-31d44c4ea3c6?w=800&q=80"
+          alt="Detalle floral de boda"
+          class="rounded-2xl w-full max-w-md mx-auto shadow-lg object-cover aspect-[4/3]"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- Agenda -->
+    <section id="agenda" class="py-16 md:py-24 px-6 bg-white/50">
+      <div class="max-w-3xl mx-auto">
+        <p class="text-sage text-sm tracking-[0.25em] uppercase text-center mb-3">El gran día</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-charcoal text-center mb-12">Agenda</h2>
+        <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+          <!-- Ceremonia -->
+          <article class="bg-cream border border-charcoal/10 rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-14 h-14 rounded-full bg-sage/10 flex items-center justify-center mx-auto mb-5">
+              <i class="fa-solid fa-church text-sage text-xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl mb-2">Ceremonia</h3>
+            <p class="text-sage font-medium mb-1" id="ceremony-time">17:00 hrs</p>
+            <p class="text-charcoal/80 mb-6" id="ceremony-venue">Parroquia San José</p>
+            <a
+              id="ceremony-maps"
+              href="https://maps.google.com/?q=Parroquia+San+Jose+CDMX"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-2.5 border border-sage text-sage rounded-full text-sm hover:bg-sage hover:text-white transition-colors"
+            >
+              <i class="fa-solid fa-map-location-dot"></i>
+              Ver en Google Maps
+            </a>
+          </article>
+          <!-- Recepción -->
+          <article class="bg-cream border border-charcoal/10 rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-14 h-14 rounded-full bg-sage/10 flex items-center justify-center mx-auto mb-5">
+              <i class="fa-solid fa-champagne-glasses text-sage text-xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl mb-2">Recepción</h3>
+            <p class="text-sage font-medium mb-1" id="reception-time">19:30 hrs</p>
+            <p class="text-charcoal/80 mb-6" id="reception-venue">Salón Jardín Esmeralda</p>
+            <a
+              id="reception-maps"
+              href="https://maps.google.com/?q=Salon+Jardin+Esmeralda+CDMX"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-2.5 border border-sage text-sage rounded-full text-sm hover:bg-sage hover:text-white transition-colors"
+            >
+              <i class="fa-solid fa-map-location-dot"></i>
+              Ver en Google Maps
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vestimenta -->
+    <section id="vestimenta" class="py-16 md:py-24 px-6 max-w-2xl mx-auto text-center">
+      <p class="text-sage text-sm tracking-[0.25em] uppercase mb-3">Detalles</p>
+      <h2 class="font-serif text-3xl md:text-4xl text-charcoal mb-8">Código de vestimenta</h2>
+      <p class="text-xl md:text-2xl font-serif text-charcoal mb-6" id="dress-code">Formal / traje de noche</p>
+      <p class="text-charcoal/70 leading-relaxed" id="children-policy">
+        Evento familiar — niños bienvenidos con supervisión de un adulto.
+      </p>
+    </section>
+
+    <!-- Mesa de regalos -->
+    <section id="regalos" class="py-16 md:py-24 px-6 bg-white/50">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-sage text-sm tracking-[0.25em] uppercase mb-3">Con cariño</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-charcoal mb-4">Mesa de regalos</h2>
+        <p class="text-charcoal/70 mb-10 max-w-lg mx-auto">
+          Su presencia es nuestro mejor regalo. Si desean obsequiarnos algo, estas son algunas opciones:
+        </p>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <a
+            id="registry-amazon"
+            href="https://www.amazon.com.mx/wedding/registry/ejemplo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col items-center gap-3 p-6 bg-cream border border-charcoal/10 rounded-2xl hover:border-sage hover:shadow-md transition-all group"
+          >
+            <i class="fa-brands fa-amazon text-3xl text-charcoal group-hover:text-sage transition-colors"></i>
+            <span class="font-medium">Amazon</span>
+            <span class="text-xs text-charcoal/60">Ver mesa de regalos</span>
+          </a>
+          <a
+            id="registry-liverpool"
+            href="https://www.liverpool.com.mx/tienda/mesa-de-regalos/ejemplo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-col items-center gap-3 p-6 bg-cream border border-charcoal/10 rounded-2xl hover:border-sage hover:shadow-md transition-all group"
+          >
+            <i class="fa-solid fa-gift text-3xl text-charcoal group-hover:text-sage transition-colors"></i>
+            <span class="font-medium">Liverpool</span>
+            <span class="text-xs text-charcoal/60">Ver mesa de regalos</span>
+          </a>
+          <div class="flex flex-col items-center gap-3 p-6 bg-cream border border-charcoal/10 rounded-2xl sm:col-span-2 md:col-span-1">
+            <i class="fa-solid fa-building-columns text-3xl text-sage"></i>
+            <span class="font-medium">Transferencia</span>
+            <p class="text-xs text-charcoal/60" id="bank-info">BBVA — María García & Carlos López</p>
+            <div class="w-full mt-2">
+              <p class="text-xs uppercase tracking-wider text-charcoal/50 mb-1">CLABE</p>
+              <code
+                id="clabe"
+                class="block text-sm font-mono bg-white/80 px-3 py-2 rounded-lg border border-charcoal/10 select-all break-all"
+              >012180001234567890</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="py-16 md:py-24 px-6">
+      <div class="max-w-lg mx-auto">
+        <p class="text-sage text-sm tracking-[0.25em] uppercase text-center mb-3">Confirma tu asistencia</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-charcoal text-center mb-4">RSVP</h2>
+        <p class="text-charcoal/70 text-center mb-10 text-sm">
+          Por favor confirma antes del 1 de septiembre de 2026
+        </p>
+        <form
+          id="rsvp-form"
+          action="https://formspree.io/f/xlgvjjgn"
+          method="POST"
+          class="space-y-6 bg-white/60 border border-charcoal/10 rounded-2xl p-6 md:p-8 shadow-sm"
+        >
+          <div>
+            <label for="name" class="block text-sm font-medium text-charcoal mb-2">Nombre completo *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              autocomplete="name"
+              placeholder="Tu nombre"
+              class="w-full px-4 py-3 rounded-xl border border-charcoal/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage transition-shadow"
+            />
+          </div>
+          <fieldset>
+            <legend class="block text-sm font-medium text-charcoal mb-3">¿Asistirás? *</legend>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <label class="flex items-center gap-3 cursor-pointer flex-1 p-3 rounded-xl border border-charcoal/15 hover:border-sage/50 transition-colors has-[:checked]:border-sage has-[:checked]:bg-sage/5">
+                <input type="radio" name="attendance" value="Sí, asistiré" required class="accent-sage w-4 h-4" />
+                <span>Sí, asistiré</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer flex-1 p-3 rounded-xl border border-charcoal/15 hover:border-sage/50 transition-colors has-[:checked]:border-sage has-[:checked]:bg-sage/5">
+                <input type="radio" name="attendance" value="No podré asistir" class="accent-sage w-4 h-4" />
+                <span>No podré asistir</span>
+              </label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="message" class="block text-sm font-medium text-charcoal mb-2">Restricciones alimentarias o mensaje</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="3"
+              placeholder="Opcional"
+              class="w-full px-4 py-3 rounded-xl border border-charcoal/20 bg-cream focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage transition-shadow resize-y"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3.5 bg-sage hover:bg-sage-dark text-white rounded-xl font-medium tracking-wide transition-colors focus:outline-none focus:ring-2 focus:ring-sage focus:ring-offset-2"
+          >
+            Enviar confirmación
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 px-6 text-center border-t border-charcoal/10 bg-cream">
+    <p class="font-serif text-2xl text-charcoal mb-2" id="footer-names">María & Carlos</p>
+    <p class="text-charcoal/60 text-sm mb-4" id="footer-date">18 de octubre de 2026</p>
+    <p class="text-sage text-sm tracking-wider" id="footer-hashtag">#MariaYCarlos2026</p>
+    <p class="text-charcoal/40 text-xs mt-8">Hecho con amor · 2026</p>
+  </footer>
+
+  <script>
+    (function () {
+      const c = CONFIG;
+
+      // Aplicar configuración al DOM
+      document.getElementById('hero-bg').style.backgroundImage = `url('${c.heroImage}')`;
+      document.getElementById('hero-subtitle').textContent = c.subtitle;
+      document.getElementById('hero-names').textContent = c.coupleNames;
+      document.title = `${c.coupleNames} — ${c.subtitle}`;
+      document.getElementById('hero-date').textContent = c.weddingDateDisplay;
+      document.getElementById('hero-location').innerHTML =
+        `<i class="fa-solid fa-location-dot mr-2"></i>${c.locationSummary}`;
+      document.getElementById('ceremony-time').textContent = `${c.ceremony.time} hrs`;
+      document.getElementById('ceremony-venue').textContent = c.ceremony.venue;
+      document.getElementById('ceremony-maps').href = c.ceremony.mapsUrl;
+      document.getElementById('reception-time').textContent = `${c.reception.time} hrs`;
+      document.getElementById('reception-venue').textContent = c.reception.venue;
+      document.getElementById('reception-maps').href = c.reception.mapsUrl;
+      document.getElementById('dress-code').textContent = c.dressCode;
+      document.getElementById('children-policy').textContent = c.childrenPolicy;
+      document.getElementById('registry-amazon').href = c.registry.amazon;
+      document.getElementById('registry-liverpool').href = c.registry.liverpool;
+      document.getElementById('bank-info').textContent = `${c.registry.bankName} — ${c.registry.beneficiary}`;
+      document.getElementById('clabe').textContent = c.registry.clabe;
+      document.getElementById('rsvp-form').action = c.formspreeUrl;
+      document.getElementById('footer-names').textContent = c.coupleNames;
+      document.getElementById('footer-date').textContent = c.weddingDateDisplay;
+      document.getElementById('footer-hashtag').textContent = c.hashtag;
+
+      // Contador regresivo
+      const countdownEl = document.getElementById('countdown');
+      if (!c.countdownEnabled) {
+        countdownEl.style.display = 'none';
+        return;
+      }
+
+      const target = new Date(c.weddingDate).getTime();
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function tick() {
+        const now = Date.now();
+        let diff = target - now;
+        if (diff <= 0) {
+          document.getElementById('cd-days').textContent = '0';
+          document.getElementById('cd-hours').textContent = '0';
+          document.getElementById('cd-mins').textContent = '0';
+          document.getElementById('cd-secs').textContent = '0';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= days * 86400000;
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff -= hours * 3600000;
+        const mins = Math.floor(diff / (1000 * 60));
+        diff -= mins * 60000;
+        const secs = Math.floor(diff / 1000);
+        document.getElementById('cd-days').textContent = days;
+        document.getElementById('cd-hours').textContent = pad(hours);
+        document.getElementById('cd-mins').textContent = pad(mins);
+        document.getElementById('cd-secs').textContent = pad(secs);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
